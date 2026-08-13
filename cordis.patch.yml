@@ -1,0 +1,36 @@
+# Oh-DSH-Desktop is a bundle layer over dsh-base + dsh-web-app. The Electron
+# distribution keeps DSH's browser UI and mounts each desktop behavior as an
+# independently registered Host/Client plugin.
+
+- id: webserver
+  config:
+    host: 127.0.0.1
+    port: 0
+
+- id: web-runtime
+  config:
+    printUrl: true
+    surfaceContext: false
+    trustedHosts: []
+
+- insert:
+    - id: oh-desktop
+      name: '@oh-dsh/desktop'
+
+    - id: oh-better-sidebar-runtime
+      name: '@oh-dsh/better-sidebar-runtime'
+
+    - id: oh-desktop-skins
+      name: '@oh-dsh/desktop-skins'
+
+    - id: oh-desktop-sidebar
+      name: '@oh-dsh/desktop-sidebar'
+
+    - id: oh-panel-controls
+      name: '@oh-dsh/panel-controls'
+
+    - id: oh-pinned-summary
+      name: '@oh-dsh/pinned-summary'
+
+    - id: oh-plugin-marketplace
+      name: '@oh-dsh/plugin-marketplace'
